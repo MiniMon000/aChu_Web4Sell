@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Add Product</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', sans-serif; padding: 40px; max-width: 600px; margin: 0 auto; background-color: #f4f4f4;}
+        h2 { border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px;}
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; color: #333; }
+        input, select { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid #ccc; 
+            border-radius: 4px;
+            box-sizing: border-box; 
+        }
+        button { 
+            background: #000; 
+            color: #fff; 
+            padding: 15px; 
+            width: 100%; 
+            border: none; 
+            cursor: pointer; 
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        button:hover { opacity: 0.8; }
+        .success-msg { color: green; display: none; margin-top: 10px; font-weight: bold; }
+        .container { background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>🛍️ Add New Product to Store</h2>
+        
+        <div class="form-group">
+            <label>Product Name:</label>
+            <input type="text" id="p-name" placeholder="e.g. Black Hoodie">
+        </div>
+
+        <div class="form-group">
+            <label>Price (VND):</label>
+            <input type="number" id="p-price" placeholder="e.g. 250000">
+        </div>
+
+        <div class="form-group">
+            <label>Image URL:</label>
+            <input type="text" id="p-image" placeholder="Paste image link here...">
+        </div>
+
+        <div class="form-group">
+            <label>Status:</label>
+            <select id="p-status">
+                <option value="normal">Normal</option>
+                <option value="sale">On Sale (-50%)</option>
+                <option value="new">New Arrival</option>
+            </select>
+        </div>
+
+        <button onclick="addProduct()">ADD PRODUCT</button>
+        <p class="success-msg" id="msg">✅ Product Added Successfully! Refresh the main page to view.</p>
+        <p style="text-align: center; margin-top: 20px;"><a href="index.html">← Back to Storefront</a></p>
+    </div>
+
+    <script src="products.js"></script>
+    <script>
+        function addProduct() {
+            const name = document.getElementById('p-name').value;
+            const price = Number(document.getElementById('p-price').value);
+            const image = document.getElementById('p-image').value;
+            const status = document.getElementById('p-status').value;
+
+            if (!name || !price) {
+                alert('Please enter a name and price.');
+                return;
+            }
+
+            // Create the new product object
+            const newProduct = {
+                id: Date.now(),
+                name: name,
+                price: price,
+                // Simple logic for oldPrice based on sale status
+                oldPrice: status === 'sale' ? price * 2 : null, 
+                image: image || "https://placehold.co/400x500?text=New+Item", 
+                category: "general",
+                onSale: status === 'sale',
+                isNew: status === 'new'
+            };
+
+            // 1. Get existing data from LocalStorage or use the default data
+            let currentProducts = JSON.parse(localStorage.getItem('myShopData'));
+            
+            // If localStorage is empty, initialize it with the default data from products.js
+            if (!currentProducts && typeof productData !== 'undefined') {
+                currentProducts = productData;
+            } else if (!currentProducts) {
+                currentProducts = []; // Start empty if products.js is not loaded
+            }
+
+            // 2. Add new product and save back to LocalStorage
+            currentProducts.push(newProduct);
+            localStorage.setItem('myShopData', JSON.stringify(currentProducts));
+
+            // 3. Show success message and clear form
+            document.getElementById('msg').style.display = 'block';
+            document.getElementById('p-name').value = '';
+            document.getElementById('p-price').value = '';
+
+            setTimeout(() => {
+                document.getElementById('msg').style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

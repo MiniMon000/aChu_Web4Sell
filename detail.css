@@ -1,0 +1,118 @@
+/* detail.css */
+
+.detail-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.product-detail-area {
+    display: flex;
+    gap: 40px;
+}
+
+.image-gallery {
+    flex: 1; /* Takes half the width */
+}
+
+.image-gallery img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid #eee;
+}
+
+.product-info-panel {
+    flex: 1; /* Takes the other half */
+    padding-left: 20px;
+}
+
+.product-info-panel .product-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.product-info-panel .product-price {
+    font-size: 28px;
+    font-weight: 900;
+    color: #d0021b; /* Red price */
+    margin-bottom: 20px;
+}
+
+.product-info-panel .old-price-detail {
+    color: #999;
+    text-decoration: line-through;
+    font-size: 18px;
+    font-weight: 400;
+    margin-left: 15px;
+}
+
+.size-selector {
+    margin-top: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.size-selector h4 {
+    font-size: 14px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.size-option {
+    display: inline-block;
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: bold;
+}
+
+.size-option:hover {
+    border-color: #000;
+    background-color: #f0f0f0;
+}
+
+.size-option.selected {
+    background-color: #000;
+    color: #fff;
+    border-color: #000;
+}
+
+.buy-button {
+    margin-top: 30px;
+    padding: 15px 30px;
+    background-color: #000;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    text-transform: uppercase;
+}
+
+.buy-button:hover {
+    opacity: 0.8;
+}
+
+.description-box {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+/* Responsive adjustment for mobile */
+@media (max-width: 768px) {
+    .product-detail-area {
+        flex-direction: column;
+    }
+    .product-info-panel {
+        padding-left: 0;
+        padding-top: 20px;
+    }
+}
